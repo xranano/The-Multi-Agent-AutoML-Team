@@ -1,5 +1,7 @@
 # Multi-Agent AutoML Team
 
+> 📋 **Reviewing this submission?** See the [Reviewer Guide](REVIEW_GUIDE.md) — it maps each assignment checklist item to the exact file to check.
+
 Sequential three-agent AutoML demo:
 
 ```bash
