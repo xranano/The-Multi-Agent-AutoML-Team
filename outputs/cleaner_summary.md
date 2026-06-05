@@ -1,0 +1,23 @@
+# Data Cleaner Summary
+
+Input dataset: `samples/student_placement_career_success_dataset.csv`
+Initial shape: `(25000, 44)`
+Output shape: `(25000, 43)`
+
+## Decision
+Decisions made after inspecting column-level stats for 25k rows: 1) Drop student_id because it is a unique identifier (25k uniques) and provides no generalizable signal for modeling. 2) Impute three numeric columns with ~2% missing (GitHub_repos, mock_interview_score, sleep_hours) using median — these distributions are bounded and have potential outliers so median is more robust than mean. 3) Impute two categorical columns with ~1.6% missing (company_type, work_mode) using the mode (most frequent categories: 'MNC' and 'Remote') to preserve categorical balance. I did not drop the target (placement_status) because it has no missing values. No convert_numeric/convert_date actions were necessary given the provided dtypes. These choices prioritize minimal distributional distortion and model-compatibility while keeping >97% of rows intact.
+
+## Applied Actions
+- `drop_column` on `student_id`: High-cardinality unique identifier (25000 unique). Not predictive; will leak identity and harm modeling/generalization.
+- `impute` on `GitHub_repos`: filled missing values using median
+- `impute` on `mock_interview_score`: filled missing values using median
+- `impute` on `sleep_hours`: filled missing values using median
+- `impute` on `company_type`: filled missing values using mode
+- `impute` on `work_mode`: filled missing values using mode
+
+## Metadata
+- Raw dtypes: `{'student_id': 'str', 'age': 'int64', 'gender': 'str', 'state': 'str', 'city_tier': 'int64', 'college_tier': 'int64', 'branch': 'str', 'degree': 'str', 'cgpa': 'float64', 'backlog_history': 'int64', 'attendance_percentage': 'float64', 'primary_language': 'str', 'DSA_problems_solved': 'int64', 'GitHub_repos': 'float64', 'hackathons_participated': 'int64', 'development_projects_count': 'int64', 'AI_ML_projects': 'int64', 'internships_completed': 'int64', 'resume_score': 'int64', 'communication_skills': 'int64', 'aptitude_score': 'int64', 'mock_interview_score': 'float64', 'sleep_hours': 'float64', 'screen_time': 'float64', 'gaming_hours': 'float64', 'study_hours_daily': 'float64', 'stress_level': 'int64', 'burnout_score': 'int64', 'gym_frequency': 'int64', 'family_income_lpa': 'float64', 'self_learning_hours': 'float64', 'motivation_level': 'int64', 'placement_status': 'str', 'company_type': 'str', 'work_mode': 'str', 'salary_lpa': 'float64', 'interview_rounds_cleared': 'int64', 'offer_count': 'int64', 'joining_delay_months': 'int64', 'layoffs_risk_score': 'int64', 'AI_tool_usage_frequency': 'int64', 'prompt_engineering_skill': 'int64', 'AI_fear_score': 'int64', 'adaptability_score': 'int64'}`
+
+## Inspection
+- Null counts: `{'student_id': 0, 'age': 0, 'gender': 0, 'state': 0, 'city_tier': 0, 'college_tier': 0, 'branch': 0, 'degree': 0, 'cgpa': 0, 'backlog_history': 0, 'attendance_percentage': 0, 'primary_language': 0, 'DSA_problems_solved': 0, 'GitHub_repos': 500, 'hackathons_participated': 0, 'development_projects_count': 0, 'AI_ML_projects': 0, 'internships_completed': 0, 'resume_score': 0, 'communication_skills': 0, 'aptitude_score': 0, 'mock_interview_score': 500, 'sleep_hours': 500, 'screen_time': 0, 'gaming_hours': 0, 'study_hours_daily': 0, 'stress_level': 0, 'burnout_score': 0, 'gym_frequency': 0, 'family_income_lpa': 0, 'self_learning_hours': 0, 'motivation_level': 0, 'placement_status': 0, 'company_type': 404, 'work_mode': 404, 'salary_lpa': 0, 'interview_rounds_cleared': 0, 'offer_count': 0, 'joining_delay_months': 0, 'layoffs_risk_score': 0, 'AI_tool_usage_frequency': 0, 'prompt_engineering_skill': 0, 'AI_fear_score': 0, 'adaptability_score': 0}`
+- Unique counts: `{'student_id': 25000, 'age': 6, 'gender': 3, 'state': 8, 'city_tier': 3, 'college_tier': 3, 'branch': 6, 'degree': 3, 'cgpa': 497, 'backlog_history': 4, 'attendance_percentage': 532, 'primary_language': 6, 'DSA_problems_solved': 777, 'GitHub_repos': 58, 'hackathons_participated': 11, 'development_projects_count': 18, 'AI_ML_projects': 12, 'internships_completed': 12, 'resume_score': 75, 'communication_skills': 61, 'aptitude_score': 75, 'mock_interview_score': 75, 'sleep_hours': 71, 'screen_time': 125, 'gaming_hours': 91, 'study_hours_daily': 101, 'stress_level': 101, 'burnout_score': 101, 'gym_frequency': 7, 'family_income_lpa': 2026, 'self_learning_hours': 81, 'motivation_level': 87, 'placement_status': 2, 'company_type': 4, 'work_mode': 3, 'salary_lpa': 1913, 'interview_rounds_cleared': 6, 'offer_count': 4, 'joining_delay_months': 6, 'layoffs_risk_score': 96, 'AI_tool_usage_frequency': 101, 'prompt_engineering_skill': 99, 'AI_fear_score': 101, 'adaptability_score': 94}`

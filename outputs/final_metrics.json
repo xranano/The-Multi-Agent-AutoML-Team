@@ -1,0 +1,16 @@
+{
+  "accuracy": 0.9956,
+  "f1": 0.997766043866775,
+  "roc_auc": 0.9992872183696877,
+  "n_features": 26,
+  "dropped_features": [
+    "GitHub_repos_product_development_projects_count",
+    "joining_delay_months",
+    "offer_count",
+    "salary_lpa"
+  ],
+  "label_classes": [
+    "Not Placed",
+    "Placed"
+  ]
+}
